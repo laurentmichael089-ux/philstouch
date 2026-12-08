@@ -2,7 +2,7 @@
   "name": "phis-touch-saloon",
   "compatibility_date": "2026-12-08",
   "assets": {
-    "directory": "./phis-touch",
+    "directory": "./",
     "not_found_handling": "404-page"
   }
 }
