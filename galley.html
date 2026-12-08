@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gallery — Phi's Touch Unisex Saloon</title>
+<meta name="description" content="A look at the work from Phi's Touch Unisex Saloon — cuts, braids, colour and styling." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">P</span>
+      <span class="brand-text"><strong>Phi's Touch</strong><em>Unisex Saloon</em></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="primary-nav">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html" class="is-active">Gallery</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html#book" class="btn btn-sm">Book Now</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Our work</p>
+      <h1>The gallery.</h1>
+      <p class="lede">A sample of what leaves our chairs — cuts, braids, colour and styling.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+
+      <div class="filters" role="group" aria-label="Filter gallery">
+        <button class="chip is-on" data-filter="all">All</button>
+        <button class="chip" data-filter="braids">Braids</button>
+        <button class="chip" data-filter="haircuts">Haircuts</button>
+        <button class="chip" data-filter="colour">Colour</button>
+      </div>
+
+      <div class="gallery-editorial" id="gallery">
+
+        <figure class="photo tile tile-hero" data-cat="braids">
+          <img src="images/look-1.jpg" alt="Man with neat cornrows finished into a top knot and a sharp line-up" />
+          <figcaption>
+            <strong>Cornrows &amp; top knot</strong>
+            <span>Braids</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo tile" data-cat="haircuts">
+          <img src="images/look-2.jpg" alt="Client smiling after a short cut and line-up, wearing a pink Phi's Touch cape" />
+          <figcaption>
+            <strong>Cut &amp; line-up</strong>
+            <span>Haircuts</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo tile" data-cat="haircuts">
+          <img src="images/look-3.jpg" alt="Client with a blonde buzz cut and clean tapered sides" />
+          <figcaption>
+            <strong>Blonde buzz cut</strong>
+            <span>Haircuts</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo tile tile-wide" data-cat="colour">
+          <img src="images/look-4.jpg" alt="Client with a bold pink coloured crop and a clean skin fade" />
+          <figcaption>
+            <strong>Colour crop</strong>
+            <span>Colour</span>
+          </figcaption>
+        </figure>
+
+      </div>
+
+      <div class="center">
+        <a href="contact.html#book" class="btn">Book your look</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">P</span>
+        <span class="brand-text"><strong>Phi's Touch</strong><em>Unisex Saloon</em></span>
+      </a>
+      <p>Haircuts, braids, dreadlocs, makeup, hair dressing, nails and massage — for everyone.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="services.html#haircuts">Haircuts</a>
+      <a href="services.html#braids">Braids</a>
+      <a href="services.html#dreadlocs">Dreadlocs</a>
+      <a href="services.html#makeup">Makeup</a>
+      <a href="services.html#nails">Nails</a>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <p>123 Saloon Street<br />Your City</p>
+      <a href="tel:+2340000000000">+234 000 000 0000</a>
+      <a href="mailto:hello@phistouch.com">hello@phistouch.com</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; <span id="year"></span> Phi's Touch Unisex Saloon. All rights reserved.</span>
+    <span>Built with care.</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>

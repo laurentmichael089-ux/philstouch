@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact &amp; Booking — Phi's Touch Unisex Saloon</title>
+<meta name="description" content="Book an appointment at Phi's Touch Unisex Saloon. Address, opening hours, phone, WhatsApp and booking form." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">P</span>
+      <span class="brand-text"><strong>Phi's Touch</strong><em>Unisex Saloon</em></span>
+    </a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="primary-nav">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html" class="is-active">Contact</a>
+      <a href="contact.html#book" class="btn btn-sm">Book Now</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Contact &amp; booking</p>
+      <h1>Come through.</h1>
+      <p class="lede">Call, message or send the form below — we'll confirm your slot the same day.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split split-top">
+
+      <div class="contact-info">
+        <h2>Visit the saloon</h2>
+        <ul class="info-list">
+          <li>
+            <span class="info-label">Address</span>
+            <span>123 Saloon Street, Your City</span>
+          </li>
+          <li>
+            <span class="info-label">Phone / WhatsApp</span>
+            <a href="tel:+2340000000000">+234 000 000 0000</a>
+          </li>
+          <li>
+            <span class="info-label">Email</span>
+            <a href="mailto:hello@phistouch.com">hello@phistouch.com</a>
+          </li>
+          <li>
+            <span class="info-label">Instagram</span>
+            <a href="https://instagram.com" target="_blank" rel="noopener">@phistouchsaloon</a>
+          </li>
+        </ul>
+
+        <h3>Opening hours</h3>
+        <ul class="hours">
+          <li><span>Monday – Friday</span><span>9:00 am – 8:00 pm</span></li>
+          <li><span>Saturday</span><span>8:00 am – 9:00 pm</span></li>
+          <li><span>Sunday</span><span>12:00 pm – 6:00 pm</span></li>
+          <li><span>Public holidays</span><span>By appointment</span></li>
+        </ul>
+
+        <div class="map-placeholder">
+          <span>Map placeholder — embed your Google Maps location here</span>
+        </div>
+      </div>
+
+      <div class="booking" id="book">
+        <h2>Book an appointment</h2>
+        <p class="form-sub">Fill this in and we'll confirm by phone or WhatsApp.</p>
+
+        <form id="booking-form" novalidate>
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" required placeholder="e.g. Amaka Obi" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="phone">Phone / WhatsApp</label>
+              <input type="tel" id="phone" name="phone" required placeholder="0800 000 0000" />
+            </div>
+            <div class="field">
+              <label for="date">Preferred date</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="service">Service</label>
+              <select id="service" name="service" required>
+                <option value="">Choose a service</option>
+                <option>Haircut</option>
+                <option>Braids</option>
+                <option>Dreadlocs</option>
+                <option>Makeup — casual</option>
+                <option>Makeup — functional</option>
+                <option>Hair dressing</option>
+                <option>Nails</option>
+                <option>Massage</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="time">Preferred time</label>
+              <input type="time" id="time" name="time" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notes">Anything we should know?</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="Hair length, style reference, allergies…"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-full">Send booking request</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="form-alt">
+          Prefer to chat? <a href="https://wa.me/2340000000000" target="_blank" rel="noopener">Message us on WhatsApp</a>
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">P</span>
+        <span class="brand-text"><strong>Phi's Touch</strong><em>Unisex Saloon</em></span>
+      </a>
+      <p>Haircuts, braids, dreadlocs, makeup, hair dressing, nails and massage — for everyone.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Explore</h4>
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="services.html#haircuts">Haircuts</a>
+      <a href="services.html#braids">Braids</a>
+      <a href="services.html#dreadlocs">Dreadlocs</a>
+      <a href="services.html#makeup">Makeup</a>
+      <a href="services.html#nails">Nails</a>
+    </div>
+    <div class="footer-col">
+      <h4>Visit</h4>
+      <p>123 Saloon Street<br />Your City</p>
+      <a href="tel:+2340000000000">+234 000 000 0000</a>
+      <a href="mailto:hello@phistouch.com">hello@phistouch.com</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; <span id="year"></span> Phi's Touch Unisex Saloon. All rights reserved.</span>
+    <span>Built with care.</span>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
