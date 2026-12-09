@@ -1,4 +1,4 @@
-/* phil'sl's Touch Unisex Saloon — site interactions */
+/* phill'sl's Touch Unisex Saloon — site interactions */
 
 (function () {
   "use strict";
