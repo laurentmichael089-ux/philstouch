@@ -1,0 +1,122 @@
+/* Phil's Touch — classy theme options. Load AFTER assets/styles.css */
+
+/* Ivory — warm light, charcoal type, antique gold */
+:root[data-theme="ivory"] {
+  --plum-900: #2a2622;
+  --plum-800: #3a352f;
+  --plum-700: #4a443c;
+  --plum-600: #5c554b;
+  --cream: #fbf8f3;
+  --cream-dim: #f2ece2;
+  --gold: #b08d3f;
+  --gold-soft: #d8bb7a;
+  --ink: #241f1a;
+  --muted: #7d7469;
+  --line: rgba(36, 31, 26, 0.12);
+  --line-light: rgba(255, 255, 255, 0.16);
+}
+
+/* Emerald — deep green with gold */
+:root[data-theme="emerald"] {
+  --plum-900: #0b2019;
+  --plum-800: #103027;
+  --plum-700: #174536;
+  --plum-600: #1e5a46;
+  --cream: #f7f6f1;
+  --cream-dim: #e9ece4;
+  --gold: #c9a227;
+  --gold-soft: #e2c46b;
+  --ink: #14211c;
+  --muted: #6c7a72;
+  --line: rgba(20, 33, 28, 0.12);
+  --line-light: rgba(255, 255, 255, 0.14);
+}
+
+/* Bordeaux — wine with champagne */
+:root[data-theme="bordeaux"] {
+  --plum-900: #21090f;
+  --plum-800: #330f18;
+  --plum-700: #4a1724;
+  --plum-600: #5e1f2f;
+  --cream: #fbf6f4;
+  --cream-dim: #f3e7e4;
+  --gold: #c9a86a;
+  --gold-soft: #e6cf9e;
+  --ink: #2a1218;
+  --muted: #7f6a6e;
+  --line: rgba(42, 18, 24, 0.12);
+  --line-light: rgba(255, 255, 255, 0.14);
+}
+
+/* Dark sections follow the theme */
+:root[data-theme="ivory"] .hero {
+  background-image:
+    linear-gradient(160deg, rgba(42, 38, 34, 0.94) 0%, rgba(58, 53, 47, 0.86) 55%, rgba(48, 43, 38, 0.92) 100%),
+    url("../images/look-1.jpeg");
+}
+:root[data-theme="ivory"] .page-head,
+:root[data-theme="ivory"] .cta { background-image: linear-gradient(160deg, #2a2622, #3a352f); }
+
+:root[data-theme="emerald"] .hero {
+  background-image:
+    linear-gradient(160deg, rgba(11, 32, 25, 0.94) 0%, rgba(16, 48, 39, 0.86) 55%, rgba(13, 38, 30, 0.92) 100%),
+    url("../images/look-1.jpeg");
+}
+:root[data-theme="emerald"] .page-head,
+:root[data-theme="emerald"] .cta { background-image: linear-gradient(160deg, #0b2019, #103027); }
+
+:root[data-theme="bordeaux"] .hero {
+  background-image:
+    linear-gradient(160deg, rgba(33, 9, 15, 0.94) 0%, rgba(51, 15, 24, 0.86) 55%, rgba(42, 12, 19, 0.92) 100%),
+    url("../images/look-1.jpeg");
+}
+:root[data-theme="bordeaux"] .page-head,
+:root[data-theme="bordeaux"] .cta { background-image: linear-gradient(160deg, #21090f, #330f18); }
+
+/* Switcher */
+.theme-picker {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(28, 16, 22, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.8);
+}
+.theme-picker-label {
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(250, 246, 241, 0.65);
+  margin-right: 2px;
+}
+.theme-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.theme-swatch:hover { transform: scale(1.12); }
+.theme-swatch.is-on {
+  border-color: #faf6f1;
+  box-shadow: 0 0 0 2px rgba(201, 162, 39, 0.7);
+}
+.theme-swatch[data-theme-value="noir"] { background: linear-gradient(135deg, #2b1a24 50%, #c9a227 50%); }
+.theme-swatch[data-theme-value="ivory"] { background: linear-gradient(135deg, #fbf8f3 50%, #b08d3f 50%); }
+.theme-swatch[data-theme-value="emerald"] { background: linear-gradient(135deg, #103027 50%, #c9a227 50%); }
+.theme-swatch[data-theme-value="bordeaux"] { background: linear-gradient(135deg, #330f18 50%, #c9a86a 50%); }
+
+@media (max-width: 600px) {
+  .theme-picker { right: 12px; bottom: 12px; padding: 7px 10px; }
+  .theme-picker-label { display: none; }
+}
