@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Gallery — phil's Touch Unisex Saloon</title>
-<meta name="description" content="A look at the work from phil's Touch Unisex Saloon — cuts, braids, colour and styling." />
+<title>Gallery — Phil's Touch Unisex Saloon</title>
+<meta name="description" content="A look at the work from Phil's Touch Unisex Saloon — cuts, braids, colour and styling." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -16,7 +16,7 @@
   <div class="wrap header-inner">
     <a class="brand" href="index.html">
       <span class="brand-mark">P</span>
-      <span class="brand-text"><strong>phil's Touch</strong><em>Unisex Saloon</em></span>
+      <span class="brand-text"><strong>Phil's Touch</strong><em>Unisex Saloon</em></span>
     </a>
     <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
       <span></span><span></span><span></span>
@@ -32,7 +32,6 @@
 </header>
 
 <main>
-
   <section class="page-head">
     <div class="wrap">
       <p class="eyebrow">Our work</p>
@@ -43,56 +42,19 @@
 
   <section class="section">
     <div class="wrap">
-
-      <div class="filters" role="group" aria-label="Filter gallery">
+      <div class="filters" id="gallery-filters" role="group" aria-label="Filter gallery">
         <button class="chip is-on" data-filter="all">All</button>
-        <button class="chip" data-filter="braids">Braids</button>
-        <button class="chip" data-filter="haircuts">Haircuts</button>
-        <button class="chip" data-filter="colour">Colour</button>
       </div>
 
-      <div class="gallery-editorial" id="gallery">
+      <div class="gallery-editorial" id="gallery"></div>
 
-        <figure class="photo tile tile-hero" data-cat="braids">
-          <img src="images/look-1.jpeg" alt="Man with neat cornrows finished into a top knot and a sharp line-up" />
-          <figcaption>
-            <strong>Cornrows &amp; top knot</strong>
-            <span>Braids</span>
-          </figcaption>
-        </figure>
-
-        <figure class="photo tile" data-cat="haircuts">
-          <img src="images/look-2.jpeg" alt="Client smiling after a short cut and line-up, wearing a pink phil's Touch cape" />
-          <figcaption>
-            <strong>Cut &amp; line-up</strong>
-            <span>Haircuts</span>
-          </figcaption>
-        </figure>
-
-        <figure class="photo tile" data-cat="haircuts">
-          <img src="images/look-3.jpeg" alt="Client with a blonde buzz cut and clean tapered sides" />
-          <figcaption>
-            <strong>Blonde buzz cut</strong>
-            <span>Haircuts</span>
-          </figcaption>
-        </figure>
-
-        <figure class="photo tile tile-wide" data-cat="colour">
-          <img src="images/look-4.jpeg" alt="Client with a bold pink coloured crop and a clean skin fade" />
-          <figcaption>
-            <strong>Colour crop</strong>
-            <span>Colour</span>
-          </figcaption>
-        </figure>
-
-      </div>
+      <p class="form-status" id="gallery-status" role="status" aria-live="polite"></p>
 
       <div class="center">
         <a href="contact.html#book" class="btn">Book your look</a>
       </div>
     </div>
   </section>
-
 </main>
 
 <footer class="site-footer">
@@ -100,7 +62,7 @@
     <div class="footer-brand">
       <a class="brand" href="index.html">
         <span class="brand-mark">P</span>
-        <span class="brand-text"><strong>phil's Touch</strong><em>Unisex Saloon</em></span>
+        <span class="brand-text"><strong>Phil's Touch</strong><em>Unisex Saloon</em></span>
       </a>
       <p>Haircuts, braids, dreadlocs, makeup, hair dressing, nails and massage — for everyone.</p>
     </div>
@@ -121,17 +83,123 @@
     </div>
     <div class="footer-col">
       <h4>Visit</h4>
-      <p>Area 25 C, Gulaye, Lilongwe.<br />Your City</p>
-      <a href="tel:+0881827335">+265 088 182 7335</a>
-      <a href="mailto:hello@philstouch.com">hello@philstouch.com</a>
+      <p>123 Saloon Street<br />Your City</p>
+      <a href="tel:+2340000000000">+234 000 000 0000</a>
+      <a href="mailto:hello@phistouch.com">hello@phistouch.com</a>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <span>&copy; <span id="year"></span> phil's Touch Unisex Saloon. All rights reserved.</span>
+    <span>&copy; <span id="year"></span> Phil's Touch Unisex Saloon. All rights reserved.</span>
     <span>Built with care.</span>
   </div>
 </footer>
 
 <script src="assets/main.js"></script>
+
+<script>
+/* Gallery is driven by gallery.json — add a photo by adding one line there. */
+(function () {
+  "use strict";
+
+  var grid = document.getElementById("gallery");
+  var filterBar = document.getElementById("gallery-filters");
+  var status = document.getElementById("gallery-status");
+  if (!grid) return;
+
+  var box = document.createElement("div");
+  box.className = "lightbox";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-label", "Photo preview");
+  box.innerHTML = '<button class="lightbox-close" aria-label="Close">&times;</button><img alt="" />';
+  document.body.appendChild(box);
+  var boxImg = box.querySelector("img");
+
+  function closeBox() {
+    box.classList.remove("is-open");
+    document.body.style.overflow = "";
+  }
+  box.addEventListener("click", closeBox);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeBox();
+  });
+
+  function applyFilter(filter) {
+    grid.querySelectorAll(".tile").forEach(function (tile) {
+      var match = filter === "all" || tile.getAttribute("data-cat") === filter;
+      tile.classList.toggle("is-hidden", !match);
+    });
+  }
+
+  fetch("gallery.json", { cache: "no-store" })
+    .then(function (r) {
+      if (!r.ok) throw new Error("gallery.json not found");
+      return r.json();
+    })
+    .then(function (items) {
+      if (!Array.isArray(items) || !items.length) {
+        status.textContent = "No photos yet — add some to gallery.json.";
+        return;
+      }
+
+      var cats = [];
+      items.forEach(function (item, i) {
+        var cat = (item.category || "Other").trim();
+        if (cats.indexOf(cat) === -1) cats.push(cat);
+
+        var fig = document.createElement("figure");
+        fig.className = "photo tile" + (i === 0 ? " tile-hero" : "");
+        fig.setAttribute("data-cat", cat);
+
+        var img = document.createElement("img");
+        img.src = "images/" + item.file;
+        img.alt = item.title || "";
+        img.loading = i === 0 ? "eager" : "lazy";
+        img.style.cursor = "zoom-in";
+        img.addEventListener("error", function () { img.classList.add("is-missing"); });
+        img.addEventListener("click", function () {
+          boxImg.src = img.currentSrc || img.src;
+          boxImg.alt = img.alt;
+          box.classList.add("is-open");
+          document.body.style.overflow = "hidden";
+        });
+
+        var cap = document.createElement("figcaption");
+        var strong = document.createElement("strong");
+        strong.textContent = item.title || "";
+        var span = document.createElement("span");
+        span.textContent = cat;
+        cap.appendChild(strong);
+        cap.appendChild(span);
+
+        fig.appendChild(img);
+        fig.appendChild(cap);
+        grid.appendChild(fig);
+      });
+
+      cats.forEach(function (cat) {
+        var btn = document.createElement("button");
+        btn.className = "chip";
+        btn.setAttribute("data-filter", cat);
+        btn.textContent = cat;
+        btn.addEventListener("click", function () {
+          filterBar.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("is-on"); });
+          btn.classList.add("is-on");
+          applyFilter(cat);
+        });
+        filterBar.appendChild(btn);
+      });
+
+      filterBar.querySelector('[data-filter="all"]').addEventListener("click", function (e) {
+        filterBar.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("is-on"); });
+        e.currentTarget.classList.add("is-on");
+        applyFilter("all");
+      });
+    })
+    .catch(function () {
+      status.className = "form-status err";
+      status.textContent = "The gallery could not load. Check that gallery.json exists.";
+    });
+})();
+</script>
 </body>
 </html>
