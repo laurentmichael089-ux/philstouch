@@ -1,5 +1,10 @@
 /* phil's Touch Unisex Saloon — site interactions */
 
+/* ============================================================
+   Owner's WhatsApp number — country code, digits only.
+   ============================================================ */
+var WHATSAPP_NUMBER = "265881827335";
+
 (function () {
   "use strict";
 
@@ -97,7 +102,9 @@
       var name = form.name.value.trim();
       var phone = form.phone.value.trim();
       var date = form.date.value;
+      var time = form.time ? form.time.value : "";
       var service = form.service.value;
+      var notes = form.notes ? form.notes.value.trim() : "";
 
       if (!name || !phone || !date || !service) {
         status.className = "form-status err";
@@ -111,12 +118,32 @@
         return;
       }
 
+      var lines = [
+        "Hello Phil's Touch! I'd like to book an appointment.",
+        "",
+        "Name: " + name,
+        "Phone: " + phone,
+        "Service: " + service,
+        "Date: " + date
+      ];
+      if (time) lines.push("Time: " + time);
+      if (notes) lines.push("Notes: " + notes);
+
+      var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+
+      var win = window.open(url, "_blank");
+
+      if (!win) {
+        status.className = "form-status ok";
+        status.innerHTML = 'Your browser blocked the pop-up. <a href="' + url +
+          '" target="_blank" rel="noopener"><strong>Tap here to send your booking on WhatsApp</strong></a>.';
+        return;
+      }
+
       status.className = "form-status ok";
       status.textContent =
-        "Thank you, " + name.split(" ")[0] + "! Your request for " + service +
-        " on " + date + " has been received. We'll confirm shortly by phone or WhatsApp.";
-
-      form.reset();
+        "Thanks " + name.split(" ")[0] +
+        "! WhatsApp is opening with your booking details — just press send and we'll confirm.";
     });
   }
 })();
